@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCP Mac: put-call parity drills</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="setup">
+    <h1>PCP Mac!</h1>
+    <p>Solve for the missing price using put-call parity. Get as many right as you can before time runs out.</p>
+
+    <fieldset>
+      <legend>Question types</legend>
+      <label><input type="checkbox" name="type" value="parity" checked> Parity <code>C − P = (S − K) + r/c</code></label>
+      <label><input type="checkbox" name="type" value="straddle" checked> Straddle <code>C + P</code></label>
+      <label><input type="checkbox" name="type" value="buywrite" checked> Buy-write <code>S − C = K − P − r/c</code></label>
+      <label><input type="checkbox" name="type" value="combo" checked> Combo <code>C − P</code></label>
+      <label><input type="checkbox" name="type" value="putstock" checked> Put-and-stock <code>S + P = K + C − r/c</code></label>
+    </fieldset>
+
+    <fieldset class="inline">
+      <legend>Solve for</legend>
+      <label><input type="checkbox" name="unknown" value="S" checked> S</label>
+      <label><input type="checkbox" name="unknown" value="K" checked> K</label>
+      <label><input type="checkbox" name="unknown" value="rc" checked> r/c</label>
+      <label><input type="checkbox" name="unknown" value="C" checked> C</label>
+      <label><input type="checkbox" name="unknown" value="P" checked> P</label>
+      <label><input type="checkbox" name="unknown" value="X" checked> The structure</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Options</legend>
+      <label><input type="checkbox" id="negative-rc"> Allow negative r/c (dividends larger than interest)</label>
+      <label>Duration
+        <select id="duration">
+          <option value="30">30 seconds</option>
+          <option value="60">60 seconds</option>
+          <option value="120" selected>120 seconds</option>
+          <option value="300">300 seconds</option>
+          <option value="600">600 seconds</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <p id="setup-error" hidden>No questions match. Turn on another question type or unknown.</p>
+    <button id="start" type="submit">Start</button>
+    <p class="note">S = stock, K = strike, C = call, P = put, r/c = reversal/conversion, the interest in dollars. Options are European.</p>
+  </form>
+
+  <section id="game" hidden>
+    <div class="bar"><span>Time: <b id="time"></b></span><span>Score: <b id="score"></b></span></div>
+    <h2 id="question-type"></h2>
+    <div id="values"></div>
+    <div class="entry">
+      <label id="answer-label" for="answer"></label>
+      <input id="answer" type="text" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="solution" aria-live="polite" hidden>
+      <p id="why"></p>
+      <p id="symbols"></p>
+      <p id="numbers"></p>
+      <p class="note">The clock is paused. This question doesn't score.</p>
+    </div>
+    <div class="buttons">
+      <button id="reveal" type="button">Show answer</button>
+      <button id="quit" type="button" class="quiet">Quit</button>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <h2>Score</h2>
+    <p id="final-score"></p>
+    <p id="final-detail"></p>
+    <div class="buttons">
+      <button id="again" type="button">Play again</button>
+      <button id="change-settings" type="button" class="quiet">Change settings</button>
+    </div>
+  </section>
+</main>
+<script src="pcp.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
