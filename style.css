@@ -4,7 +4,7 @@
   --panel: light-dark(#f0f2f5, #23262c);
   --text: light-dark(#1b1e24, #e8eaee);
   --muted: light-dark(#5a6170, #a0a7b4);
-  --accent: light-dark(#1d5fbf, #82b4ff);
+  --accent: light-dark(#7E1946, #ff82ec);
   --on-accent: light-dark(#ffffff, #10131a);
 }
 * { box-sizing: border-box; }
