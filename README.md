@@ -7,8 +7,9 @@ Core equation:
 
 ## How to Play
 
-The site is hosted on GitHub pages! Simply open the link 'https://rksi-05.github.io/pcp-mac/' 
-Want to run it locally? Open `index.html` in a browser. There is nothing to install! If you're new, use `instructions.html` for a step-by-step path through the question types.
+The site is hosted on GitHub pages! Simply open the link 'https://rksi-05.github.io/pcp-mac/'.
+
+If you want to run locally, open `index.html` in a browser; there is nothing to install! If you're new, use `instructions.html` for a step-by-step path through the question types.
 
 - Type the answer in dollars. The next question appears as soon as it's right.
 - Wrong answers cost nothing but time.
