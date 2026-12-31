@@ -7,11 +7,12 @@ Core equation:
 
 ## How to Play
 
-Open `index.html` in a browser. There is nothing to install!
+Open `index.html` in a browser. There is nothing to install! New to parity? Open `instructions.html` for a step-by-step path through the question types.
 
 - Type the answer in dollars. The next question appears as soon as it's right.
 - Wrong answers cost nothing but time.
 -  **Show answer** pauses the clock and walks through the solution. That question doesn't score.
+- Set the duration to **No limit** to practice without a countdown.
 
 ## Terms
 
@@ -23,15 +24,24 @@ Open `index.html` in a browser. There is nothing to install!
 | Buy-write | S − C = K − P − r/c |
 | Combo | C − P = (S − K) + r/c |
 | Put-and-stock | S + P = K + C − r/c |
+| Call spread, put spread | C1 − C2, and P2 − P1, with K1 < K2 |
+| r/c diff | The r/c at K2 minus the r/c at K1 |
+| Box | Call spread + put spread = (K2 − K1) − r/c diff |
+| r/c with a dividend | Interest − dividend, where interest = K × rate × days / 360 |
+| Early exercise | Exercise an American call just before the ex-date if dividend > P + interest |
 
-Options are treated as European, because parity is only an exact equation for those (no early exercise!) Prices are in pennies, and calls and puts are never negative.
+Options are treated as European, because parity is only an exact equation for those (no early exercise!). The early exercise questions are the exception. Prices are in pennies, and calls and puts are never negative.
 
 ## To Build Next:
 
 - [ ] Score history, saved in the browser
 - [ ] Average time per question type to show weak spots
-- [ ] Verticals and boxes (two strikes) as an optional game mode
-- [ ] Option to give r and T instead of r/c, so you work out r/c yourself
+- [ ] Make a market: quote the put from the stock and call markets
+- [ ] Spot the arb: conversion, reversal or no trade, and the edge
+- [ ] Stock moved: reprice the call and put from delta
+- [ ] Fill in an option chain from a few prices
+- [ ] Vol shortcuts: daily moves and at-the-money straddles
+- [ ] More structures: risk reversals, strangles, guts, butterflies, jelly rolls
 
 ## Development
 

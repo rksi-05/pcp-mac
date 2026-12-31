@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use the PCP Training Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="guide">
+  <p><a href="index.html">← Back to the game</a></p>
+  <h1>How to use this tool</h1>
+  <p>Put-call parity ties together the prices of a stock, a call and a put. If you know all but one of the values, you can work out the last one. Traders do this in their heads all day, and this tool helps you get fast at it.</p>
+
+  <h2>How a round works</h2>
+  <ul>
+    <li>Find the box marked <b>?</b> and type its value in dollars, so 15 cents is <code>.15</code>. Some answers are negative.</li>
+    <li>The next question appears as soon as you're right. Wrong answers only cost you time.</li>
+    <li><b>Show answer</b> pauses the clock and walks you through the solution. That question doesn't score.</li>
+    <li>Choose <b>No limit</b> under Duration to practice without a countdown, and press <b>Finish</b> when you're done.</li>
+  </ul>
+
+  <h2>The symbols</h2>
+  <ul>
+    <li><b>S</b>: the stock price</li>
+    <li><b>K</b>: the strike, the price at which the option lets you buy or sell the stock</li>
+    <li><b>C</b>: the price of the call, the right to buy at K</li>
+    <li><b>P</b>: the price of the put, the right to sell at K</li>
+    <li><b>r/c</b>: reversal/conversion, the interest on the strike until expiration, in dollars</li>
+  </ul>
+  <p>The call and put always have the same strike and expiration.</p>
+
+  <h2>Work through these in order</h2>
+  <p>Each button opens the game with the right boxes ticked. Move on when you rarely need Show answer. Steps 1 to 5 use the same example: S = 102.50, K = 100, r/c = 0.15, C = 3.85, P = 1.20.</p>
+
+  <section class="step">
+    <h3>1. Find the call or the put</h3>
+    <p class="formula">C − P = (S − K) + r/c</p>
+    <p>Work out the right side first: 2.50 + 0.15 = 2.65. The call is worth that much more than the put, so C = 1.20 + 2.65 = <b>3.85</b>. To find the put, subtract instead.</p>
+    <a class="button" href="index.html?types=parity&amp;solve=C,P&amp;time=0">Practice step 1</a>
+  </section>
+
+  <section class="step">
+    <h3>2. Find any of the five</h3>
+    <p class="formula">S = K + (C − P) − r/c</p>
+    <p>This is the same equation, but now S, K or r/c can be missing. Start from C − P = 2.65, so S = 100 + 2.65 − 0.15 = <b>102.50</b>.</p>
+    <a class="button" href="index.html?types=parity&amp;time=0">Practice step 2</a>
+  </section>
+
+  <section class="step">
+    <h3>3. Combos, buy-writes and put-and-stock</h3>
+    <p class="formula">Combo = C − P = (S − K) + r/c</p>
+    <p class="formula">Buy-write = S − C = K − P − r/c</p>
+    <p class="formula">Put-and-stock = S + P = K + C − r/c</p>
+    <p>Each one is parity rearranged. The combo is <b>2.65</b>, the buy-write is 100 − 1.20 − 0.15 = <b>98.65</b>, and the put-and-stock is 100 + 3.85 − 0.15 = <b>103.70</b>. A combo is negative when the strike is far enough above the stock.</p>
+    <a class="button" href="index.html?types=combo,buywrite,putstock&amp;time=0">Practice step 3</a>
+  </section>
+
+  <section class="step">
+    <h3>4. Straddles</h3>
+    <p class="formula">Straddle = C + P = 2P + (S − K) + r/c</p>
+    <p>These take two steps. Get C − P from parity, then use it with the straddle. If the straddle is 5.05 and C − P is 2.65, then P = (5.05 − 2.65) / 2 = <b>1.20</b>.</p>
+    <a class="button" href="index.html?types=straddle&amp;time=0">Practice step 4</a>
+  </section>
+
+  <section class="step">
+    <h3>5. Race the clock</h3>
+    <p>Now mix all the basic questions with a 120-second limit. Keep the settings the same between rounds so you can compare your scores. For more of a challenge, tick <b>Allow negative r/c</b>.</p>
+    <a class="button" href="index.html?types=parity,straddle,buywrite,combo,putstock&amp;time=120">Practice step 5</a>
+  </section>
+
+  <section class="step">
+    <h3>6. Bonus Level I: Dividends</h3>
+    <p class="formula">r/c = interest − dividend</p>
+    <p>Owning the stock pays you the dividend, but owning a call doesn't. That makes the call worth less compared with the put.</p>
+    <ul>
+      <li><b>Dividends:</b> with interest of 0.15 and a dividend of 0.40, r/c is −0.25. Then use parity as usual.</li>
+      <li><b>Build the r/c:</b> interest = K × rate × days / 360. For K = 100, 6% and 60 days, that's 1.00. With a 0.40 dividend, r/c is <b>0.60</b>.</li>
+      <li><b>Early exercise:</b> you own an American call just before the stock's last dividend before expiration. Exercise only if the dividend is more than P + interest. If the dividend is 0.40, P is 0.20 and the interest is 0.10, then 0.40 is more than 0.30, so <b>exercise</b>. You get one try at each of these.</li>
+    </ul>
+    <a class="button" href="index.html?types=dividend,carry,exercise&amp;time=0">Practice step 6</a>
+  </section>
+
+  <section class="step">
+    <h3>7. Bonus Level II: Two strikes</h3>
+    <p class="formula">Call spread + put spread = box = (K2 − K1) − r/c diff</p>
+    <p>K1 is the lower strike. The call spread is C1 − C2, the put spread is P2 − P1, and r/c diff is the r/c at K2 minus the r/c at K1. At expiration a box is always worth K2 − K1, so today it costs that minus the interest.</p>
+    <p>With strikes of 100 and 105 and an r/c diff of 0.02, the box is <b>4.98</b>. If the call spread is 2.10, the put spread is 4.98 − 2.10 = <b>2.88</b>.</p>
+    <a class="button" href="index.html?types=vertical,box&amp;time=0">Practice step 7</a>
+  </section>
+
+  <section class="step">
+    <h3>8. Everything at once</h3>
+    <p>Mix every question type against the clock. The hard part is spotting which relationship to use.</p>
+    <a class="button" href="index.html?types=all&amp;time=120">Practice step 8</a>
+  </section>
+</main>
+</body>
+</html>

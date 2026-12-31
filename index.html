@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PCP Mac: put-call parity drills</title>
+  <title>CG's PCP Trainer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <form id="setup">
-    <h1>Put Call Parity (PCP) mac</h1>
-    <p>Solve for the missing price using put-call parity. Get as many right as you can before time runs out!</p>
+    <h1>Put Call Parity (PCP) Training Tool! </h1>
+    <p>Solve for the missing price using put-call parity: (S - K) + r/c = C - P. Get as many right as you can before time runs out!</p>
+    <p>New here? <a href="instructions.html">Start with the instructions</a>.</p>
 
     <fieldset>
       <legend>Question types</legend>
@@ -25,7 +26,8 @@
       <legend>Solve for</legend>
       <label><input type="checkbox" name="unknown" value="S" checked> S</label>
       <label><input type="checkbox" name="unknown" value="K" checked> K</label>
-      <label><input type="checkbox" name="unknown" value="rc" checked> r/c</label>
+      <label><input type="checkbox" name="unknown" value="rc" checked> r/c or interest</label>
+      <label><input type="checkbox" name="unknown" value="D" checked> Dividend</label>
       <label><input type="checkbox" name="unknown" value="C" checked> C</label>
       <label><input type="checkbox" name="unknown" value="P" checked> P</label>
       <label><input type="checkbox" name="unknown" value="X" checked> The structure</label>
@@ -41,20 +43,36 @@
           <option value="120" selected>120 seconds</option>
           <option value="300">300 seconds</option>
           <option value="600">600 seconds</option>
+          <option value="0">No limit</option>
         </select>
       </label>
     </fieldset>
 
+    <fieldset>
+      <legend>Bonus Level I: Dividends</legend>
+      <label><input type="checkbox" name="type" value="dividend"> Dividends <code>C − P = (S − K) + interest − dividend</code></label>
+      <label><input type="checkbox" name="type" value="carry"> Build the r/c <code>K × rate × days / 360 − dividend</code></label>
+      <label><input type="checkbox" name="type" value="exercise"> Early exercise <code>American style, exercise or hold?</code></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bonus Level II: Two strikes (K1 &lt; K2)</legend>
+      <label><input type="checkbox" name="type" value="vertical"> Verticals <code>call spread + put spread = box</code></label>
+      <label><input type="checkbox" name="type" value="box"> Boxes <code>(K2 − K1) − r/c diff</code></label>
+    </fieldset>
+
     <p id="setup-error" hidden>No questions match. Turn on another question type or unknown.</p>
     <button id="start" type="submit">Start</button>
-    <p class="note">Note: S = stock, K = strike, C = call, P = put, r/c = reversal/conversion, the interest in dollars. Options are European.</p>
+    <p class="note">Note: S = stock, K = strike, C = call, P = put, r/c = reversal/conversion, the interest in dollars. Options are European, except in early exercise questions.</p>
+    <p class="note">C1 and P1 are at strike K1, C2 and P2 at K2. Call spread = C1 − C2, put spread = P2 − P1, and r/c diff = the r/c at K2 minus the r/c at K1.</p>
   </form>
 
   <section id="game" hidden>
     <div class="bar"><span>Time: <b id="time"></b></span><span>Score: <b id="score"></b></span></div>
     <h2 id="question-type"></h2>
     <div id="values"></div>
-    <div class="entry">
+    <div id="choices" class="buttons" hidden></div>
+    <div id="entry" class="entry">
       <label id="answer-label" for="answer"></label>
       <input id="answer" type="text" autocomplete="off" spellcheck="false">
     </div>
