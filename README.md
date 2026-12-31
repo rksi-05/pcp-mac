@@ -1,4 +1,4 @@
-# PCP Mac <3>
+# PCP mac
 
 [Zetamac](https://arithmetic.zetamac.com)-style speed drills for put-call parity! You see every price but one and solve for the missing one.
 
