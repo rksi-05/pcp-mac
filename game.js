@@ -31,7 +31,20 @@ function applyLink() {
   if ([...$("duration").options].some((option) => option.value === time)) $("duration").value = time;
 }
 
+// Each level's checkbox and count reflect the question types inside it.
+function updateLevels() {
+  for (const level of document.querySelectorAll(".level")) {
+    const boxes = [...level.querySelectorAll("input[name=type]")];
+    const on = boxes.filter((box) => box.checked).length;
+    const toggle = level.querySelector(".level-toggle");
+    toggle.checked = on === boxes.length;
+    toggle.indeterminate = on > 0 && on < boxes.length;
+    level.querySelector(".count").textContent = on ? `${on} of ${boxes.length} on` : "off";
+  }
+}
+
 function validate() {
+  updateLevels();
   const ok = PCP.choices(readSettings()).length > 0;
   $("start").disabled = !ok;
   $("setup-error").hidden = ok;
@@ -173,7 +186,14 @@ document.addEventListener("keydown", (event) => {
   choose(match[0]);
 });
 $("reveal").addEventListener("click", () => (state === "revealed" ? nextQuestion() : reveal()));
+for (const toggle of document.querySelectorAll(".level-toggle")) {
+  toggle.addEventListener("change", () => {
+    for (const box of toggle.closest(".level").querySelectorAll("input[name=type]")) box.checked = toggle.checked;
+  });
+}
 $("setup").addEventListener("change", validate);
+// Browsers can restore old checkbox states after this script has run.
+window.addEventListener("pageshow", validate);
 $("setup").addEventListener("submit", (event) => {
   event.preventDefault();
   start();

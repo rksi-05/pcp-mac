@@ -9,33 +9,74 @@
 <body>
 <main>
   <form id="setup">
-    <h1>Put Call Parity (PCP) Training Tool! </h1>
-    <p>Solve for the missing price using put-call parity: (S - K) + r/c = C - P. Get as many right as you can before time runs out!</p>
-    <p>New here? <a href="instructions.html">Start with the instructions</a>.</p>
+    <header>
+      <h1>Put Call Parity (PCP) Training Tool </h1>
+      <p>Solve for the missing price using put-call parity: (S - K) + r/c = C - P. Get as many right as you can before time runs out!</p>
+      <p>New? <a href="instructions.html">Start with the instructions</a>.</p>
+    </header>
 
-    <fieldset>
-      <legend>Question types</legend>
-      <label><input type="checkbox" name="type" value="parity" checked> Parity <code>C − P = (S − K) + r/c</code></label>
-      <label><input type="checkbox" name="type" value="straddle" checked> Straddle <code>C + P</code></label>
-      <label><input type="checkbox" name="type" value="buywrite" checked> Buy-write <code>S − C = K − P − r/c</code></label>
-      <label><input type="checkbox" name="type" value="combo" checked> Combo <code>C − P</code></label>
-      <label><input type="checkbox" name="type" value="putstock" checked> Put-and-stock <code>S + P = K + C − r/c</code></label>
-    </fieldset>
+    <div class="card level">
+      <input type="checkbox" class="level-toggle" aria-label="Turn on all of Basics">
+      <details>
+        <summary><span><b>Basics</b> <small>one strike</small></span><span class="count"></span></summary>
+        <div class="card-body">
+          <label><input type="checkbox" name="type" value="parity" checked> Parity <code>C − P = (S − K) + r/c</code></label>
+          <label><input type="checkbox" name="type" value="straddle" checked> Straddle <code>C + P</code></label>
+          <label><input type="checkbox" name="type" value="buywrite" checked> Buy-write <code>S − C = K − P − r/c</code></label>
+          <label><input type="checkbox" name="type" value="combo" checked> Combo <code>C − P</code></label>
+          <label><input type="checkbox" name="type" value="putstock" checked> Put-and-stock <code>S + P = K + C − r/c</code></label>
+        </div>
+      </details>
+    </div>
+    <div class="card level">
+      <input type="checkbox" class="level-toggle" aria-label="Turn on all of Bonus Level I">
+      <details>
+        <summary><span><b>Bonus Level I</b> <small>dividends</small></span><span class="count"></span></summary>
+        <div class="card-body">
+          <label><input type="checkbox" name="type" value="dividend"> Dividends <code>C − P = (S − K) + interest − dividend</code></label>
+          <label><input type="checkbox" name="type" value="carry"> Build the r/c <code>K × rate × days / 360 − dividend</code></label>
+          <label><input type="checkbox" name="type" value="exercise"> Early exercise <code>American style, exercise or hold?</code></label>
+        </div>
+      </details>
+    </div>
+    <div class="card level">
+      <input type="checkbox" class="level-toggle" aria-label="Turn on all of Bonus Level II">
+      <details>
+        <summary><span><b>Bonus Level II</b> <small>two strikes</small></span><span class="count"></span></summary>
+        <div class="card-body">
+          <label><input type="checkbox" name="type" value="vertical"> Verticals <code>call spread + put spread = box</code></label>
+          <label><input type="checkbox" name="type" value="box"> Boxes <code>(K2 − K1) − r/c diff</code></label>
+        </div>
+      </details>
+    </div>
 
-    <fieldset class="inline">
-      <legend>Solve for</legend>
-      <label><input type="checkbox" name="unknown" value="S" checked> S</label>
-      <label><input type="checkbox" name="unknown" value="K" checked> K</label>
-      <label><input type="checkbox" name="unknown" value="rc" checked> r/c or interest</label>
-      <label><input type="checkbox" name="unknown" value="D" checked> Dividend</label>
-      <label><input type="checkbox" name="unknown" value="C" checked> C</label>
-      <label><input type="checkbox" name="unknown" value="P" checked> P</label>
-      <label><input type="checkbox" name="unknown" value="X" checked> The structure</label>
-    </fieldset>
+    <details class="card">
+      <summary><b>More settings</b></summary>
+      <div class="card-body">
+        <fieldset class="inline">
+          <legend>Solve for:</legend>
+          <label><input type="checkbox" name="unknown" value="S" checked> S</label>
+          <label><input type="checkbox" name="unknown" value="K" checked> K</label>
+          <label><input type="checkbox" name="unknown" value="rc" checked> r/c or interest</label>
+          <label><input type="checkbox" name="unknown" value="D" checked> Dividend</label>
+          <label><input type="checkbox" name="unknown" value="C" checked> C</label>
+          <label><input type="checkbox" name="unknown" value="P" checked> P</label>
+          <label><input type="checkbox" name="unknown" value="X" checked> The structure</label>
+        </fieldset>
+        <label><input type="checkbox" id="negative-rc"> Allow negative r/c (dividends larger than interest)</label>
+      </div>
+    </details>
 
-    <fieldset>
-      <legend>Options</legend>
-      <label><input type="checkbox" id="negative-rc"> Allow negative r/c (dividends larger than interest)</label>
+    <details class="card">
+      <summary><b>Symbol cheat sheet</b></summary>
+      <div class="card-body">
+        <p class="note">Note: S = stock, K = strike, C = call, P = put, r/c = reversal/conversion, the interest in dollars. Options are European, except in early exercise questions.</p>
+        <p class="note">C1 and P1 are at strike K1, C2 and P2 at K2. Call spread = C1 − C2, put spread = P2 − P1, and r/c diff = the r/c at K2 minus the r/c at K1.</p>
+      </div>
+    </details>
+
+    <p id="setup-error" hidden>choose a question type to begin</p>
+    <div class="start-row">
       <label>Duration
         <select id="duration">
           <option value="30">30 seconds</option>
@@ -43,28 +84,11 @@
           <option value="120" selected>120 seconds</option>
           <option value="300">300 seconds</option>
           <option value="600">600 seconds</option>
-          <option value="0">No limit</option>
+          <option value="0">Infinite</option>
         </select>
       </label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Bonus Level I: Dividends</legend>
-      <label><input type="checkbox" name="type" value="dividend"> Dividends <code>C − P = (S − K) + interest − dividend</code></label>
-      <label><input type="checkbox" name="type" value="carry"> Build the r/c <code>K × rate × days / 360 − dividend</code></label>
-      <label><input type="checkbox" name="type" value="exercise"> Early exercise <code>American style, exercise or hold?</code></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Bonus Level II: Two strikes (K1 &lt; K2)</legend>
-      <label><input type="checkbox" name="type" value="vertical"> Verticals <code>call spread + put spread = box</code></label>
-      <label><input type="checkbox" name="type" value="box"> Boxes <code>(K2 − K1) − r/c diff</code></label>
-    </fieldset>
-
-    <p id="setup-error" hidden>No questions match. Turn on another question type or unknown.</p>
-    <button id="start" type="submit">Start</button>
-    <p class="note">Note: S = stock, K = strike, C = call, P = put, r/c = reversal/conversion, the interest in dollars. Options are European, except in early exercise questions.</p>
-    <p class="note">C1 and P1 are at strike K1, C2 and P2 at K2. Call spread = C1 − C2, put spread = P2 − P1, and r/c diff = the r/c at K2 minus the r/c at K1.</p>
+      <button id="start" type="submit">Start</button>
+    </div>
   </form>
 
   <section id="game" hidden>
